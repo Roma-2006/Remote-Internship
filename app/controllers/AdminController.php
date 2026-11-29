@@ -11,4 +11,21 @@ class AdminController extends Controller
         ]);
     }
 
+   public function dashboard()
+    {
+      
+
+        $this->view("admin/dashboard", [
+            
+        ]);
+    }
+
+   public function add_user()
+    {
+      
+
+        $this->view("admin/add_user", [
+            
+        ]);
+    }
 }
