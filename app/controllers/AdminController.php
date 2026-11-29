@@ -28,4 +28,13 @@ class AdminController extends Controller
             
         ]);
     }
+
+       public function edit_post()
+    {
+      
+
+        $this->view("admin/edit_post", [
+            
+        ]);
+    }
 }
