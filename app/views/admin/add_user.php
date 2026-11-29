@@ -2,6 +2,7 @@
 <?php
 
 include __DIR__ . '/../layouts/header.php';
+$baseUrl = rtrim(BASE_URL, '/');
 ?>
 
 <div class="max-w-md mx-auto mt-10">
@@ -13,7 +14,7 @@ include __DIR__ . '/../layouts/header.php';
 
         <form method="POST"
               enctype="multipart/form-data"
-              action="<?= BASE_URL ?>admin/add_user"
+             action="<?= $baseUrl ?>/admin/add_user"
               class="mt-5 space-y-4">
 
             <div>
@@ -129,12 +130,12 @@ include __DIR__ . '/../layouts/header.php';
                     User Role
                 </label>
 
-                <select id="role" name="role" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <option value="" selected disabled hidden>-</option>
-                    <option value="Admin">Admin</option>
-                    <option value="Company">Company</option>
-                    <option value="Intern">Candidate</option>
-                </select>
+               <select id="role" name="role" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+    <option value="" selected disabled hidden>-</option>
+    <option value="admin">Admin</option>
+    <option value="company">Company</option>
+    <option value="candidate">Candidate</option>
+</select>
             </div>
 
             <div>

@@ -1,29 +1,31 @@
 <?php
+
 class AuthController extends Controller
 {
-    //data base
-    private array $users = [
-        'admin'      => ['password' => 'admin123',   'role' => 'admin',     'first_name' => 'Admin'],
-        'company'   => ['password' => 'company123', 'role' => 'company',   'first_name' => 'TechNova'],
-        'candidate' => ['password' => 'cand123',    'role' => 'candidate', 'first_name' => 'Sara'],
-    ];
+    private User $userModel;
 
-   
     private array $redirects = [
-        'admin'     => '',
+        'admin'     => 'admin/dashboard',
         'company'   => '',
         'candidate' => '',
     ];
 
-protected function redirect(string $path): void
-{
-    header('Location: ' . BASE_URL . ltrim($path, '/'));
-    exit;
-}
+    public function __construct()
+    {
+        $this->userModel = new User();
+    }
+
+    protected function redirect(string $path): void
+    {
+        header('Location: ' . rtrim(BASE_URL, '/') . '/' . ltrim($path, '/'));
+        exit;
+    }
+
     public function login()
     {
-        if (!empty($_SESSION['role'])) {
-            $this->redirect($this->redirects[$_SESSION['role']] ?? '');
+        $currentRole = $_SESSION['role'] ?? ($_SESSION['user']['role'] ?? '');
+        if ($currentRole !== '') {
+            $this->redirect($this->redirects[$currentRole] ?? '');
         }
 
         $error    = '';
@@ -35,22 +37,37 @@ protected function redirect(string $path): void
 
             if ($username === '' || $password === '') {
                 $error = 'Please enter your username and password.';
-            } elseif (!isset($this->users[$username]) || $this->users[$username]['password'] !== $password) {
-                $error = 'Incorrect username or password.';
             } else {
-                session_regenerate_id(true);
-                $u = $this->users[$username];
-                $_SESSION['username']   = $username;
-                $_SESSION['role']       = $u['role'];
-                $_SESSION['first_name'] = $u['first_name'];
-                $this->redirect($this->redirects[$u['role']]);
+                $user = $this->userModel->findByUsername($username);
+
+                if (!$user || !password_verify($password, $user['password'])) {
+                    $error = 'Incorrect username or password.';
+                } else {
+                    session_regenerate_id(true);
+
+                    $role = strtolower((string) $user['role']);
+
+                    $_SESSION['user'] = [
+                        'id'         => $user['id'],
+                        'username'   => $user['username'],
+                        'role'       => $role,
+                        'first_name' => $user['first_name'],
+                        'last_name'  => $user['last_name'],
+                        'email'      => $user['email'],
+                    ];
+
+                    $_SESSION['username']   = $user['username'];
+                    $_SESSION['role']       = $role;
+                    $_SESSION['first_name'] = $user['first_name'];
+
+                    $this->redirect($this->redirects[$role] ?? '');
+                }
             }
         }
 
         $this->view('auth/login', compact('error', 'username'));
     }
 
-    
     public function logout()
     {
         $_SESSION = [];

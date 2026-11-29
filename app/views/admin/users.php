@@ -1,37 +1,7 @@
-
 <?php
-
 include __DIR__ . '/../layouts/header.php';
-
-$users = [
-    [
-        'id' => 1,
-        'fname' => 'Ahmed',
-        'lname' => 'Mohamed',
-        'username' => 'ahmed123',
-        'email' => 'ahmed@gmail.com',
-        'phone' => '01012345678',
-        'role' => 'Candidate'
-    ],
-    [
-        'id' => 2,
-        'fname' => 'Sara',
-        'lname' => 'Ali',
-        'username' => 'sara_company',
-        'email' => 'sara@gmail.com',
-        'phone' => '01112345678',
-        'role' => 'Company'
-    ],
-    [
-        'id' => 3,
-        'fname' => 'Omar',
-        'lname' => 'Hassan',
-        'username' => 'omar22',
-        'email' => 'omar@gmail.com',
-        'phone' => '01212345678',
-        'role' => 'Candidate'
-    ]
-];
+$baseUrl = rtrim(BASE_URL, '/');
+$users = $users ?? [];
 
 ?>
 
@@ -43,20 +13,18 @@ $users = [
             Manage Users
         </h1>
 
-        <a href="<?= BASE_URL ?>admin/add_user"
+        <a href="<?= $baseUrl ?>/admin/add_user"
            class="py-2 px-4 text-sm font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700">
-         Add User
+            Add User
         </a>
 
     </div>
 
- 
     <div class="bg-white border border-gray-200 shadow-sm rounded-xl p-6 overflow-x-auto">
 
         <table class="w-full text-sm text-left">
 
             <thead class="text-gray-600 border-b border-gray-200">
-
                 <tr>
                     <th class="px-4 py-3">Name</th>
                     <th class="px-4 py-3">Username</th>
@@ -65,83 +33,76 @@ $users = [
                     <th class="px-4 py-3">Role</th>
                     <th class="px-4 py-3">Action</th>
                 </tr>
-
             </thead>
 
             <tbody>
 
-                <?php foreach ($users as $user) { ?>
+                <?php foreach ($users as $user): ?>
+                    <?php $role = strtolower($user['role'] ?? ''); ?>
 
                     <tr class="border-b border-gray-100 hover:bg-gray-50">
 
                         <td class="px-4 py-4 font-medium text-gray-800">
-                            <?= htmlspecialchars($user['fname'] . ' ' . $user['lname']) ?>
+                            <?= htmlspecialchars(($user['first_name'] ?? '') . ' ' . ($user['last_name'] ?? '')) ?>
                         </td>
 
                         <td class="px-4 py-4 text-gray-600">
-                            <?= htmlspecialchars($user['username']) ?>
+                            <?= htmlspecialchars($user['username'] ?? '') ?>
                         </td>
 
                         <td class="px-4 py-4 text-gray-600">
-                            <?= htmlspecialchars($user['email']) ?>
+                            <?= htmlspecialchars($user['email'] ?? '') ?>
                         </td>
 
                         <td class="px-4 py-4 text-gray-600">
-                            <?= htmlspecialchars($user['phone']) ?>
+                            <?= htmlspecialchars($user['phone'] ?? '') ?>
                         </td>
 
                         <td class="px-4 py-4">
-
-                            <?php if ($user['role'] == 'Candidate') { ?>
-
+                            <?php if ($role === 'candidate'): ?>
                                 <span class="px-3 py-1 rounded-full text-xs bg-blue-100 text-blue-600">
                                     Candidate
                                 </span>
-
-                            <?php } else { ?>
-
+                            <?php elseif ($role === 'company'): ?>
                                 <span class="px-3 py-1 rounded-full text-xs bg-green-100 text-green-600">
                                     Company
                                 </span>
-
-                            <?php } ?>
-
+                            <?php else: ?>
+                                <span class="px-3 py-1 rounded-full text-xs bg-purple-100 text-purple-600">
+                                    <?= htmlspecialchars($user['role'] ?? 'Admin') ?>
+                                </span>
+                            <?php endif; ?>
                         </td>
 
                         <td class="px-4 py-4">
-
                             <form method="POST"
-                                  action="<?= BASE_URL ?>admin/deleteUser"
+                                  action="<?= $baseUrl ?>/admin/deleteUser"
                                   onsubmit="return confirm('Are you sure you want to delete this user?');">
 
                                 <input type="hidden"
                                        name="id"
-                                       value="<?= $user['id'] ?>">
+                                       value="<?= (int) $user['id'] ?>">
 
                                 <button type="submit"
                                         class="text-red-600 hover:text-red-800 font-medium">
                                     Delete
                                 </button>
-
                             </form>
-
                         </td>
 
                     </tr>
 
-                <?php } ?>
+                <?php endforeach; ?>
 
             </tbody>
 
         </table>
 
-        <?php if (empty($users)) { ?>
-
+        <?php if (empty($users)): ?>
             <p class="text-center text-gray-500 py-6">
                 No users found.
             </p>
-
-        <?php } ?>
+        <?php endif; ?>
 
     </div>
 
