@@ -1,26 +1,11 @@
-
 <?php
-
 include __DIR__ . '/../layouts/header.php';
 
-class User {
-
-    public $name;
-    public $email;
-    public $role;
-    public $phone;
-
-    public function __construct($name, $email, $role, $phone) {
-        $this->name = $name;
-        $this->email = $email;
-        $this->role = $role;
-        $this->phone = $phone;
-    }
-
-}
-
-$user = new User('Sara Ahmed', 'sara@gmail.com', 'Company', '01112345678');
-
+$fullName = trim(($user['first_name'] ?? '') . ' ' . ($user['last_name'] ?? ''));
+$email    = $user['email'] ?? '';
+$phone    = $user['phone'] ?? 'Not provided';
+$role     = ucfirst($user['role'] ?? '');
+$initial  = $fullName !== '' ? strtoupper(substr($fullName, 0, 1)) : '?';
 ?>
 
 <div class="max-w-3xl mx-auto mt-10 mb-10">
@@ -34,16 +19,16 @@ $user = new User('Sara Ahmed', 'sara@gmail.com', 'Company', '01112345678');
         <div class="flex items-center gap-5 mb-8">
 
             <div class="w-20 h-20 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-3xl font-bold">
-                <?php echo strtoupper(substr($user->name, 0, 1)); ?>
+                <?= htmlspecialchars($initial) ?>
             </div>
 
             <div>
                 <h2 class="text-xl font-semibold text-gray-800">
-                    <?php echo htmlspecialchars($user->name); ?>
+                    <?= htmlspecialchars($fullName) ?>
                 </h2>
 
                 <p class="text-gray-500">
-                    <?php echo htmlspecialchars($user->role); ?>
+                    <?= htmlspecialchars($role) ?>
                 </p>
             </div>
 
@@ -57,7 +42,7 @@ $user = new User('Sara Ahmed', 'sara@gmail.com', 'Company', '01112345678');
                 </label>
 
                 <div class="bg-gray-50 border rounded-lg p-3">
-                    <?php echo htmlspecialchars($user->name); ?>
+                    <?= htmlspecialchars($fullName) ?>
                 </div>
             </div>
 
@@ -67,7 +52,7 @@ $user = new User('Sara Ahmed', 'sara@gmail.com', 'Company', '01112345678');
                 </label>
 
                 <div class="bg-gray-50 border rounded-lg p-3">
-                    <?php echo htmlspecialchars($user->email); ?>
+                    <?= htmlspecialchars($email) ?>
                 </div>
             </div>
 
@@ -77,7 +62,7 @@ $user = new User('Sara Ahmed', 'sara@gmail.com', 'Company', '01112345678');
                 </label>
 
                 <div class="bg-gray-50 border rounded-lg p-3">
-                    <?php echo htmlspecialchars($user->phone); ?>
+                    <?= htmlspecialchars($phone) ?>
                 </div>
             </div>
 
@@ -87,18 +72,9 @@ $user = new User('Sara Ahmed', 'sara@gmail.com', 'Company', '01112345678');
                 </label>
 
                 <div class="bg-gray-50 border rounded-lg p-3">
-                    <?php echo htmlspecialchars($user->role); ?>
+                    <?= htmlspecialchars($role) ?>
                 </div>
             </div>
-
-        </div>
-
-        <div class="flex flex-wrap gap-3 mt-8">
-
-            <a href="<?= BASE_URL ?>company/change_password"
-               class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg">
-                Change Password
-            </a>
 
         </div>
 
@@ -106,5 +82,4 @@ $user = new User('Sara Ahmed', 'sara@gmail.com', 'Company', '01112345678');
 
 </div>
 
-</body>
-</html>
+<?php include __DIR__ . '/../layouts/footer.php'; ?>

@@ -11,15 +11,27 @@ public function apply_modal()
         ]);
     }
 
-
+     /* CANDIDATE PROFILE */
     public function profile()
-    {
-      
+{
+    $userId = $_SESSION['user']['id'] ?? null;
 
-        $this->view("candidate/profile", [
-            
-        ]);
+    if (!$userId) {
+        header('Location: ' . rtrim(BASE_URL, '/') . '/auth/login');
+        exit;
     }
+
+    $userModel = new User();
+    $user = $userModel->getUserById($userId);
+
+    if (!$user) {
+        die('User not found.');
+    }
+
+    $this->view('candidate/profile', [
+        'user' => $user
+    ]);
+}
 
     public function saved_posts()
     {

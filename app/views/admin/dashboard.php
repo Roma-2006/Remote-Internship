@@ -56,12 +56,11 @@ class Dashboard {
         </div>
 
         <div class="bg-white border border-gray-200 shadow-sm rounded-xl p-6">
-            <h2 class="text-sm font-medium text-gray-500">
-                Pending Posts
-            </h2>
-            <p class="text-3xl font-bold text-blue-600 mt-2">
-                <?= $this->pendingPosts ?>
-            </p>
+           <a href="<?= rtrim(BASE_URL, '/') ?>/admin/admin_post"
+   class="block bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:border-blue-400 hover:shadow transition">
+    <p class="text-sm text-gray-500">Pending Posts</p>
+    <p class="text-2xl font-bold text-blue-600 mt-2">5</p>
+</a>
         </div>
 
     </div>

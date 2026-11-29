@@ -3,6 +3,7 @@ include __DIR__ . '/../layouts/header.php';
 
 
 $loginUrl = BASE_URL . 'auth/login';
+$role = $_SESSION['role'] ?? ($_SESSION['user']['role'] ?? null);
 ?>
 
 <h1 class="text-2xl font-bold mb-4">Remote internships & gigs</h1>
@@ -40,10 +41,10 @@ $loginUrl = BASE_URL . 'auth/login';
         <div class="p-4 flex flex-col grow">
 
             <!-- Company + date -->
-            <div class="flex justify-between text-sm text-gray-500">
-                <span><?= htmlspecialchars($post['company']) ?></span>
-                <time datetime="<?= htmlspecialchars($post['created_at']) ?>">
-                    <?= htmlspecialchars($post['created_at']) ?>
+           <div class="flex justify-between text-sm text-gray-500">
+                <span><?= htmlspecialchars((string) ($post['company'] ?? '')) ?></span>
+                <time datetime="<?= htmlspecialchars((string) ($post['created_at'] ?? '')) ?>">
+                    <?= htmlspecialchars((string) ($post['created_at'] ?? '')) ?>
                 </time>
             </div>
 
@@ -69,7 +70,7 @@ $loginUrl = BASE_URL . 'auth/login';
             </p>
 
             <p class="mt-3 text-xs text-gray-500">
-                <?= (int) $post['proposals'] ?> proposals
+                <?= (int) ($post['proposals'] ?? 0) ?> proposals
             </p>
 
             <!-- Actions -->
