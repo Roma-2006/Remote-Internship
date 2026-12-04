@@ -118,4 +118,32 @@ class Post
             ':id'     => $postId,
         ]);
     }
+
+    public function getPostById(int $id)
+{
+    $stmt = $this->db->prepare("SELECT * FROM posts WHERE id = :id LIMIT 1");
+    $stmt->execute([':id' => $id]);
+    return $stmt->fetch(PDO::FETCH_ASSOC);
+}
+
+public function updatePost(int $id, array $data): bool
+{
+    $stmt = $this->db->prepare(
+        "UPDATE posts
+         SET title = :title,
+             gig_type = :gig_type,
+             budget = :budget,
+             description = :description
+         WHERE id = :id"
+    );
+
+    return $stmt->execute([
+        ':title'       => $data['title'],
+        ':gig_type'    => $data['gig_type'],
+        ':budget'      => $data['budget'],
+        ':description' => $data['description'],
+        ':id'          => $id,
+    ]);
+}
+
 }

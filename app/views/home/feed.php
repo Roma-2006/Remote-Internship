@@ -93,7 +93,7 @@ $role = $_SESSION['role'] ?? ($_SESSION['user']['role'] ?? null);
                     </a>
 
                 <?php elseif ($role === 'admin'): ?>
-                    <a href="<?= BASE_URL ?>admin/editPost/<?= (int) $post['id'] ?>"
+                    <a href="<?= BASE_URL ?>admin/edit_post/<?= (int) $post['id'] ?>"
                        class="py-2 px-3 text-sm font-medium rounded-lg border border-gray-300 hover:bg-gray-100">
                         Edit
                     </a>

@@ -8,6 +8,11 @@ class CompanyController extends Controller
     {
         $this->postModel = new Post();
     }
+public function index()
+    {
+        header('Location: ' . BASE_URL . 'company/my_posts');
+        exit;
+    }
 
     public function change_password()
     {
@@ -102,4 +107,63 @@ class CompanyController extends Controller
             'posts' => $posts
         ]);
     }
+// عرض فورم التعديل
+public function edit_post($id)
+{
+    $post = $this->postModel->getPostById((int) $id);
+
+    if (!$post) {
+        header('Location: ' . BASE_URL . 'admin/dashboard');
+        exit;
+    }
+
+    $this->view("admin/edit_post", ['post' => $post, 'errors' => []]);
+}
+
+
+// حفظ التعديل
+public function updatePost($id)
+{
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        header('Location: ' . BASE_URL . 'admin/dashboard');
+        exit;
+    }
+
+    $id          = (int) $id;
+    $title       = trim($_POST['title'] ?? '');
+    $gigType     = $_POST['gig_type'] ?? '';
+    $budget      = $_POST['budget'] ?? '';
+    $description = trim($_POST['description'] ?? '');
+
+    // Validation
+    $errors = [];
+    if ($title === '')                                $errors[] = 'Title is required.';
+    if (!in_array($gigType, ['hourly', 'fixed'], true)) $errors[] = 'Invalid gig type.';
+    if (!is_numeric($budget) || $budget < 0)          $errors[] = 'Budget must be a valid number.';
+    if ($description === '')                          $errors[] = 'Description is required.';
+
+    if ($errors) {
+        // نرجّع الفورم بالبيانات اللي المستخدم كتبها + الأخطاء
+        $post = [
+            'id'          => $id,
+            'title'       => $title,
+            'gig_type'    => $gigType,
+            'budget'      => $budget,
+            'description' => $description,
+        ];
+        $this->view("admin/edit_post", ['post' => $post, 'errors' => $errors]);
+        return;
+    }
+
+    $this->postModel->updatePost($id, [
+        'title'       => $title,
+        'gig_type'    => $gigType,
+        'budget'      => $budget,
+        'description' => $description,
+    ]);
+
+    header('Location: ' . BASE_URL . 'admin/dashboard'); // غيّره للصفحة اللي فيها لستة البوستات
+    exit;
+}
+
 }

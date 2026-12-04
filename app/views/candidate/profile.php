@@ -12,25 +12,15 @@ $initial  = $fullName !== '' ? strtoupper(substr($fullName, 0, 1)) : '?';
 
     <div class="bg-white border border-gray-200 shadow-sm rounded-xl p-8">
 
-        <h1 class="text-2xl font-bold text-gray-800 mb-8">
-            My Profile
-        </h1>
-
-        <div class="flex items-center gap-5 mb-8">
+<span class="hidden sm:inline  text-2xl font-bold text-blue-600 ">Hello, <?= htmlspecialchars($fullName) ?></span>
+    
+        <div class="flex items-center gap-5 mb-8 pt-10">
 
             <div class="w-20 h-20 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-3xl font-bold">
                 <?= htmlspecialchars($initial) ?>
             </div>
 
-            <div>
-                <h2 class="text-xl font-semibold text-gray-800">
-                    <?= htmlspecialchars($fullName) ?>
-                </h2>
-
-                <p class="text-gray-500">
-                    <?= htmlspecialchars($role) ?>
-                </p>
-            </div>
+           
 
         </div>
 

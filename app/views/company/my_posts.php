@@ -61,33 +61,19 @@ $role = $_SESSION['role'] ?? ($_SESSION['user']['role'] ?? null);
             <!-- Actions -->
             <div class="mt-auto pt-4 flex gap-3">
 
-                <?php if ($role === 'candidate'): ?>
-                    <a href="<?= BASE_URL ?>candidate/savePost/<?= (int) $post['id'] ?>"
-                       class="py-2 px-3 text-sm font-medium rounded-lg border border-gray-300 hover:bg-gray-100">
-                        Save
-                    </a>
-                    <a href="<?= BASE_URL ?>candidate/apply/<?= (int) $post['id'] ?>"
-                       class="py-2 px-3 text-sm font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700">
-                        Apply
-                    </a>
+              
 
-                <?php elseif ($role === null): ?>
-                    <a href="<?= BASE_URL ?>auth/login"
-                       class="py-2 px-3 text-sm font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700">
-                        Login
-                    </a>
-
-                <?php elseif ($role === 'admin'): ?>
-                    <a href="<?= BASE_URL ?>admin/editPost/<?= (int) $post['id'] ?>"
+             
+                    <a href="<?= BASE_URL ?>company/edit_post/<?= (int) $post['id'] ?>"
                        class="py-2 px-3 text-sm font-medium rounded-lg border border-gray-300 hover:bg-gray-100">
                         Edit
                     </a>
-                    <a href="<?= BASE_URL ?>admin/deletePost/<?= (int) $post['id'] ?>"
+                    <a href="<?= BASE_URL ?>company/deletePost/<?= (int) $post['id'] ?>"
                        onclick="return confirm('Delete this post?')"
                        class="py-2 px-3 text-sm font-medium rounded-lg bg-red-600 text-white hover:bg-red-700">
                         Delete
                     </a>
-                <?php endif; ?>
+            
 
             </div>
         </div>
