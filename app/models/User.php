@@ -98,14 +98,42 @@ class User
     /* FIND USER BY USERNAME */
 public function findByUsername(string $username)
 {
-    $sql = "SELECT id, first_name, last_name, username, email, phone, password, role, profile_image
-            FROM users
-            WHERE LOWER(username) = LOWER(:username)
-            LIMIT 1";
-
-    $stmt = $this->db->prepare($sql);
-    $stmt->execute([':username' => trim($username)]);
-
+    $stmt = $this->db->prepare("SELECT * FROM users WHERE username = :username LIMIT 1");
+    $stmt->execute([':username' => $username]);
     return $stmt->fetch(PDO::FETCH_ASSOC);
+}
+public function updateProfilePic(int $id, string $path): bool
+{
+    $stmt = $this->db->prepare("UPDATE users SET profile_image = :pic WHERE id = :id");
+    return $stmt->execute([':pic' => $path, ':id' => $id]);
+}
+public function emailExists(string $email): bool
+{
+    $stmt = $this->db->prepare("SELECT 1 FROM users WHERE email = :email LIMIT 1");
+    $stmt->execute([':email' => $email]);
+    return (bool) $stmt->fetchColumn();
+}
+
+public function usernameExists(string $username): bool
+{
+    $stmt = $this->db->prepare("SELECT 1 FROM users WHERE username = :username LIMIT 1");
+    $stmt->execute([':username' => $username]);
+    return (bool) $stmt->fetchColumn();
+}
+public function getPasswordHash(int $id): ?string
+{
+    $stmt = $this->db->prepare("SELECT password FROM users WHERE id = :id LIMIT 1");
+    $stmt->execute([':id' => $id]);
+    $hash = $stmt->fetchColumn();
+    return $hash !== false ? $hash : null;
+}
+
+public function updatePassword(int $id, string $newPassword): bool
+{
+    $stmt = $this->db->prepare("UPDATE users SET password = :password WHERE id = :id");
+    return $stmt->execute([
+        ':password' => password_hash($newPassword, PASSWORD_DEFAULT),
+        ':id'       => $id,
+    ]);
 }
 }

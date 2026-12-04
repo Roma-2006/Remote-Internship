@@ -1,4 +1,5 @@
 <?php
+require_once "../app/helpers/Auth.php";
 
 class HomeController extends Controller
 {
@@ -20,6 +21,15 @@ class HomeController extends Controller
             return true;
         });
 
-        $this->view('home/feed', compact('posts', 'q', 'date'));
+        
+        $savedIds = [];
+        $applied  = [];
+        if (Auth::role() === 'candidate') {
+            $uid      = (int) $_SESSION['user']['id'];
+            $savedIds = (new SavedPost())->getSavedIds($uid);
+            $applied  = (new Proposal())->getAppliedPostIds($uid);
+        }
+
+        $this->view('home/feed', compact('posts', 'q', 'date', 'savedIds', 'applied'));
     }
 }

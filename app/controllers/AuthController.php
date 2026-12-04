@@ -4,10 +4,11 @@ class AuthController extends Controller
 {
     private User $userModel;
 
+    // The page everyone goes to after logging in
     private array $redirects = [
-        'admin'     => 'admin/dashboard',
-        'company'   => '',
-        'candidate' => '',
+        'admin'     => '/',
+        'company'   => '/',
+        'candidate' => '/',
     ];
 
     public function __construct()
@@ -20,9 +21,10 @@ class AuthController extends Controller
         header('Location: ' . rtrim(BASE_URL, '/') . '/' . ltrim($path, '/'));
         exit;
     }
-
+// If already logged in
     public function login()
     {
+        
         $currentRole = $_SESSION['role'] ?? ($_SESSION['user']['role'] ?? '');
         if ($currentRole !== '') {
             $this->redirect($this->redirects[$currentRole] ?? '');
@@ -55,7 +57,6 @@ class AuthController extends Controller
                         'last_name'  => $user['last_name'],
                         'email'      => $user['email'],
                     ];
-
                     $_SESSION['username']   = $user['username'];
                     $_SESSION['role']       = $role;
                     $_SESSION['first_name'] = $user['first_name'];

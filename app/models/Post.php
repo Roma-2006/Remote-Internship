@@ -79,6 +79,27 @@ class Post
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+    public function getAllPostsByStatus($status)
+{
+    $sql = "SELECT
+                p.id,
+                u.first_name AS company,
+                p.title,
+                p.gig_type,
+                p.budget,
+                p.description,
+                p.status,
+                DATE(p.created_at) AS created_at
+            FROM posts p
+            JOIN users u ON p.company_id = u.id
+            WHERE p.status = :status
+            ORDER BY p.created_at DESC";
+
+    $stmt = $this->db->prepare($sql);
+    $stmt->execute([':status' => $status]);
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 
       /* GET ALL POSTS FOR ADMIN (ALL STATUSES) */
     public function getAllPostsForAdmin()
@@ -126,24 +147,40 @@ class Post
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
 
-public function updatePost(int $id, array $data): bool
+public function updatePostByCompany(int $id, int $companyId, array $data): bool
 {
     $stmt = $this->db->prepare(
         "UPDATE posts
-         SET title = :title,
-             gig_type = :gig_type,
-             budget = :budget,
-             description = :description
-         WHERE id = :id"
+         SET title = :title, gig_type = :gig_type,
+             budget = :budget, description = :description
+         WHERE id = :id AND company_id = :company_id"
     );
-
-    return $stmt->execute([
+    $stmt->execute([
         ':title'       => $data['title'],
         ':gig_type'    => $data['gig_type'],
         ':budget'      => $data['budget'],
         ':description' => $data['description'],
         ':id'          => $id,
+        ':company_id'  => $companyId,
     ]);
+    return $stmt->rowCount() > 0;
 }
 
+public function deletePostByCompany(int $id, int $companyId): bool
+{
+    $stmt = $this->db->prepare("DELETE FROM posts WHERE id = :id AND company_id = :company_id");
+    $stmt->execute([':id' => $id, ':company_id' => $companyId]);
+    return $stmt->rowCount() > 0;
+}
+
+    public function deletePost($postId)
+{
+    $sql = "DELETE FROM posts WHERE id = :id";
+
+    $stmt = $this->db->prepare($sql);
+
+    return $stmt->execute([
+        ':id' => $postId
+    ]);
+}
 }

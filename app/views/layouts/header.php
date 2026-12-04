@@ -19,11 +19,13 @@ $linkClass = "text-sm text-gray-600 hover:text-blue-600 focus:outline-none focus
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- <meta name="htmx-config" content='{"defaultSwapStyle":"innerHTML","scrollIntoViewOnBoost":true}'> -->
     <title>Remote Internship</title>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js"></script> -->
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-50 text-gray-900">
-
+<!-- <body class="bg-gray-50 text-gray-900" hx-boost="true"> -->
+<body class="bg-gray-50 text-gray-900"
 <header class="w-full py-3 bg-white border-b border-gray-200">
   <nav class="max-w-7xl w-full mx-auto px-4 flex flex-wrap items-center justify-between">
 

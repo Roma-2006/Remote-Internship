@@ -73,18 +73,23 @@ $role = $_SESSION['role'] ?? ($_SESSION['user']['role'] ?? null);
                 <?= (int) ($post['proposals'] ?? 0) ?> proposals
             </p>
 
-            <!-- Actions -->
+         
+                       <!-- Actions -->
             <div class="mt-auto pt-4 flex gap-3">
 
-                <?php if ($role === 'candidate'): ?>
-                    <a href="<?= BASE_URL ?>candidate/savePost/<?= (int) $post['id'] ?>"
-                       class="py-2 px-3 text-sm font-medium rounded-lg border border-gray-300 hover:bg-gray-100">
-                        Save
-                    </a>
-                    <a href="<?= BASE_URL ?>candidate/apply/<?= (int) $post['id'] ?>"
-                       class="py-2 px-3 text-sm font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700">
-                        Apply
-                    </a>
+                <?php if ($role === 'candidate'):
+                    $isSaved   = in_array((int) $post['id'], $savedIds ?? [], true);
+                    $isApplied = in_array((int) $post['id'], $applied ?? [], true);
+                ?>
+                    <button type="button" data-id="<?= (int) $post['id'] ?>"
+                            class="save-btn py-2 px-3 text-sm font-medium rounded-lg border <?= $isSaved ? 'bg-blue-600 text-white border-blue-600' : 'border-gray-300 hover:bg-gray-100' ?>">
+                        <?= $isSaved ? 'Saved ✓' : 'Save' ?>
+                    </button>
+                    <button type="button" data-id="<?= (int) $post['id'] ?>"
+                            class="apply-btn py-2 px-3 text-sm font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50"
+                            <?= $isApplied ? 'disabled' : '' ?>>
+                        <?= $isApplied ? 'Applied ✓' : 'Apply' ?>
+                    </button>
 
                 <?php elseif ($role === null): ?>
                     <a href="<?= BASE_URL ?>auth/login"
@@ -108,8 +113,27 @@ $role = $_SESSION['role'] ?? ($_SESSION['user']['role'] ?? null);
         </div>
     </article>
 <?php endforeach; ?>
+<?php endif; ?>   
+
+<?php if ($role === 'candidate'): ?>
+<div id="apply-modal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-lg p-6">
+        <h2 class="text-xl font-bold mb-4">Apply for this post</h2>
+        <p id="apply-error" class="hidden mb-3 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700"></p>
+        <form id="apply-form">
+            <textarea name="message" rows="5" required
+                      class="w-full border border-gray-300 rounded-lg p-3"
+                      placeholder="Write why you are suitable for this opportunity..."></textarea>
+            <div class="flex justify-end gap-3 mt-4">
+                <button type="button" id="apply-cancel" class="py-2 px-4 text-sm rounded-lg border border-gray-300 hover:bg-gray-100">Cancel</button>
+                <button type="submit" class="py-2 px-4 text-sm rounded-lg bg-blue-600 text-white hover:bg-blue-700">Submit</button>
+            </div>
+        </form>
+    </div>
 </div>
 
+<script>const APP_URL = "<?= rtrim(BASE_URL, '/') ?>/";</script>
+<script src="<?= rtrim(BASE_URL, '/') ?>/js/candidate.js"></script>
 <?php endif; ?>
 
 <?php include __DIR__ . '/../layouts/footer.php'; ?>

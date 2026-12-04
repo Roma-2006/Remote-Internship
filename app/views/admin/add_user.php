@@ -57,17 +57,14 @@ $baseUrl = rtrim(BASE_URL, '/');
             </div>
 
             <div>
-                <label for="profile_image" class="block text-sm font-medium mb-1">
-                    Profile Image
-                </label>
+                <label for="profile_pic" class="form-label">Profile Image</label>
+                    <input type="file" id="profile_pic" name="profile_pic" accept="image/png,image/jpeg"
+       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+<div class="text-red-600 text-sm">
+    <?= htmlspecialchars($errors['profile_pic'] ?? '') ?>
+</div>
 
-                <input
-                    id="profile_image"
-                    name="profile_image"
-                    type="file"
-                    accept="image/*"
-                    class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-            </div>
+                      </div>
 
             <div>
                 <label class="block text-sm font-medium mb-1">
@@ -123,6 +120,9 @@ $baseUrl = rtrim(BASE_URL, '/');
                 <label for="email" class="block text-sm font-medium mb-1">Email</label>
 
                 <input type="email" id="email" required placeholder="Enter your email" name="email" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <?php if (!empty($errors['email'])): ?>
+    <p class="text-red-600 text-sm mt-1"><?= htmlspecialchars($errors['email']) ?></p>
+<?php endif; ?>
             </div>
 
             <div>
@@ -150,7 +150,10 @@ $baseUrl = rtrim(BASE_URL, '/');
                     placeholder="Username"
                     required
                     class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-            </div>
+            <?php if (!empty($errors['username'])): ?>
+    <p class="text-red-600 text-sm mt-1"><?= htmlspecialchars($errors['username']) ?></p>
+<?php endif; ?>
+                </div>
 
             <div>
                 <label for="password" class="block text-sm font-medium mb-1">
