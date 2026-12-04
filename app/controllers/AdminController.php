@@ -97,7 +97,7 @@ class AdminController extends Controller
   public function admin_post()
 {
     $postModel = new Post();
-    $posts = $postModel->getAllPostsForAdmin(); 
+    $posts = $postModel->getAllPostsByStatus('pending');
 
     $this->view("admin/admin_post", [
         'posts' => $posts
@@ -119,4 +119,13 @@ class AdminController extends Controller
         header('Location: ' . rtrim(BASE_URL, '/') . '/admin/admin_post');
         exit;
     }
+    public function deletePost($id)
+{
+    $postModel = new Post();
+
+    $postModel->deletePost((int) $id);
+
+    header('Location: ' . rtrim(BASE_URL, '/') . '/');
+    exit;
+}
 }

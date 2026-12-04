@@ -79,6 +79,27 @@ class Post
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+    public function getAllPostsByStatus($status)
+{
+    $sql = "SELECT
+                p.id,
+                u.first_name AS company,
+                p.title,
+                p.gig_type,
+                p.budget,
+                p.description,
+                p.status,
+                DATE(p.created_at) AS created_at
+            FROM posts p
+            JOIN users u ON p.company_id = u.id
+            WHERE p.status = :status
+            ORDER BY p.created_at DESC";
+
+    $stmt = $this->db->prepare($sql);
+    $stmt->execute([':status' => $status]);
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 
       /* GET ALL POSTS FOR ADMIN (ALL STATUSES) */
     public function getAllPostsForAdmin()
@@ -118,4 +139,14 @@ class Post
             ':id'     => $postId,
         ]);
     }
+    public function deletePost($postId)
+{
+    $sql = "DELETE FROM posts WHERE id = :id";
+
+    $stmt = $this->db->prepare($sql);
+
+    return $stmt->execute([
+        ':id' => $postId
+    ]);
+}
 }
