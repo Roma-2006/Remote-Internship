@@ -67,10 +67,28 @@ $linkClass = "text-sm text-gray-600 hover:text-blue-600 focus:outline-none focus
             <a href="<?= BASE_URL ?>admin/dashboard" class="<?= $linkClass ?>">Dashboard</a>
             <a href="<?= BASE_URL ?>admin/users" class="<?= $linkClass ?>">Users</a>
 
-        <?php elseif ($role === 'company'): ?>
-            <a href="<?= BASE_URL ?>company/my_posts" class="<?= $linkClass ?>">My Posts</a>
-            <a href="<?= BASE_URL ?>company/create_post" class="<?= $linkClass ?>">Create Post</a>
-            <a href="<?= BASE_URL ?>company/profile" class="<?= $linkClass ?>">Profile</a>
+            
+
+<?php elseif ($role === 'company'): ?>
+
+    <a href="<?= BASE_URL ?>company/my_posts" class="<?= $linkClass ?>">
+        My Posts
+    </a>
+
+    <a href="<?= BASE_URL ?>company/create_post" class="<?= $linkClass ?>">
+        Create Post
+    </a>
+
+    <a href="<?= BASE_URL ?>company/applicants" class="<?= $linkClass ?>">
+        Applicants
+    </a>
+
+    <a href="<?= BASE_URL ?>company/profile" class="<?= $linkClass ?>">
+        Profile
+    </a>
+
+
+
 
         <?php elseif ($role === 'candidate'): ?>
             <a href="<?= BASE_URL ?>candidate/saved_posts" class="<?= $linkClass ?>">Saved Posts</a>

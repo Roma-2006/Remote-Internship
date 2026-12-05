@@ -53,27 +53,88 @@ class Proposal
    
 public function updateProposalStatus($proposalId, $companyId, $status)
 {
-    // Allow only accepted or refused
     if (!in_array($status, ['accepted', 'refused'], true)) {
         return false;
     }
 
-    $sql = "UPDATE proposals pr
-            JOIN posts p ON pr.post_id = p.id
-            SET pr.status = :status
-            WHERE pr.id = :proposal_id
-            AND p.company_id = :company_id
-            AND pr.status = 'pending'";
+    try {
+        $this->db->beginTransaction();
 
-    $stmt = $this->db->prepare($sql);
+        // Get the proposal and verify company ownership
+        $sql = "SELECT pr.id, pr.post_id
+                FROM proposals pr
+                JOIN posts p ON pr.post_id = p.id
+                WHERE pr.id = :proposal_id
+                AND p.company_id = :company_id
+                AND pr.status = 'pending'
+                FOR UPDATE";
 
-    $stmt->execute([
-        ':status' => $status,
-        ':proposal_id' => $proposalId,
-        ':company_id' => $companyId
-    ]);
+        $stmt = $this->db->prepare($sql);
 
-    return $stmt->rowCount() === 1;
+        $stmt->execute([
+            ':proposal_id' => $proposalId,
+            ':company_id' => $companyId
+        ]);
+
+        $proposal = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$proposal) {
+            $this->db->rollBack();
+            return false;
+        }
+
+        // Update proposal status
+        $sql = "UPDATE proposals
+                SET status = :status
+                WHERE id = :proposal_id
+                AND status = 'pending'";
+
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->execute([
+            ':status' => $status,
+            ':proposal_id' => $proposalId
+        ]);
+
+        if ($stmt->rowCount() !== 1) {
+            $this->db->rollBack();
+            return false;
+        }
+
+        // If accepted, close the related post
+        if ($status === 'accepted') {
+
+            $sql = "UPDATE posts
+                    SET status = 'closed'
+                    WHERE id = :post_id
+                    AND company_id = :company_id
+                    AND status = 'approved'";
+
+            $stmt = $this->db->prepare($sql);
+
+            $stmt->execute([
+                ':post_id' => $proposal['post_id'],
+                ':company_id' => $companyId
+            ]);
+
+            if ($stmt->rowCount() !== 1) {
+                $this->db->rollBack();
+                return false;
+            }
+        }
+
+        $this->db->commit();
+
+        return true;
+
+    } catch (Exception $e) {
+
+        if ($this->db->inTransaction()) {
+            $this->db->rollBack();
+        }
+
+        return false;
+    }
 }
 public function getAppliedPostIds($candidateId): array
 {
