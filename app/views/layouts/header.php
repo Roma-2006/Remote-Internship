@@ -7,7 +7,9 @@ if (session_status() === PHP_SESSION_NONE) {
 
 $role = $_SESSION['role'] ?? null;
 $name = $_SESSION['first_name'] ?? '';
-
+/* remove login link in header*/
+$currentPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$isLoginPage = str_ends_with(rtrim($currentPath, '/'), '/auth/login');
 
 
 $linkClass = "text-sm text-gray-600 hover:text-blue-600 focus:outline-none focus:text-blue-700";
@@ -17,14 +19,16 @@ $linkClass = "text-sm text-gray-600 hover:text-blue-600 focus:outline-none focus
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- <meta name="htmx-config" content='{"defaultSwapStyle":"innerHTML","scrollIntoViewOnBoost":true}'> -->
     <title>Remote Internship</title>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js"></script> -->
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
+<!-- <body class="bg-gray-50 text-gray-900" hx-boost="true"> -->
 <body class="bg-gray-50 text-gray-900">
 
-<header class="w-full py-3 bg-white border-b border-gray-200">
+<header class="sticky top-0 z-40 w-full py-3 bg-white/70 backdrop-blur-md border-b border-gray-200/60 shadow-sm">
   <nav class="max-w-7xl w-full mx-auto px-4 flex flex-wrap items-center justify-between">
-
     <!-- Brand -->
     <a href="<?= BASE_URL ?>" class="text-xl font-semibold text-gray-900">WorkNest</a>
 
@@ -36,7 +40,7 @@ $linkClass = "text-sm text-gray-600 hover:text-blue-600 focus:outline-none focus
            class="py-2 px-3 text-sm font-medium rounded-lg border border-gray-300 hover:bg-gray-100">
            Logout
         </a>
-      <?php else: ?>
+      <?php elseif (!$isLoginPage): ?>
         <a href="<?= BASE_URL ?>auth/login"
            class="py-2 px-3 text-sm font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700">
            Login
@@ -58,18 +62,36 @@ $linkClass = "text-sm text-gray-600 hover:text-blue-600 focus:outline-none focus
       <div class="flex flex-col gap-5 mt-5 sm:flex-row sm:items-center sm:mt-0 sm:ps-5">
 
     
-
+       <a href="<?= BASE_URL ?>" class=" font-semibold text-blue-600">Home</a>
         <?php if ($role === 'admin'): ?>
             <a href="<?= BASE_URL ?>admin/dashboard" class="<?= $linkClass ?>">Dashboard</a>
             <a href="<?= BASE_URL ?>admin/users" class="<?= $linkClass ?>">Users</a>
 
-        <?php elseif ($role === 'company'): ?>
-            <a href="<?= BASE_URL ?>company/myPosts" class="<?= $linkClass ?>">My Posts</a>
-            <a href="<?= BASE_URL ?>company/createPost" class="<?= $linkClass ?>">Create Post</a>
-            <a href="<?= BASE_URL ?>company/profile" class="<?= $linkClass ?>">Profile</a>
+            
+
+<?php elseif ($role === 'company'): ?>
+
+    <a href="<?= BASE_URL ?>company/my_posts" class="<?= $linkClass ?>">
+        My Posts
+    </a>
+
+    <a href="<?= BASE_URL ?>company/create_post" class="<?= $linkClass ?>">
+        Create Post
+    </a>
+
+    <a href="<?= BASE_URL ?>company/applicants" class="<?= $linkClass ?>">
+        Applicants
+    </a>
+
+    <a href="<?= BASE_URL ?>company/profile" class="<?= $linkClass ?>">
+        Profile
+    </a>
+
+
+
 
         <?php elseif ($role === 'candidate'): ?>
-            <a href="<?= BASE_URL ?>candidate/savedPosts" class="<?= $linkClass ?>">Saved Posts</a>
+            <a href="<?= BASE_URL ?>candidate/saved_posts" class="<?= $linkClass ?>">Saved Posts</a>
             <a href="<?= BASE_URL ?>candidate/profile" class="<?= $linkClass ?>">Profile</a>
         <?php endif; ?>
 

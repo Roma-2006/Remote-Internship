@@ -8,16 +8,14 @@ class Database
     private $host = "localhost";
     private $username = "root";
     private $password = "";
-	// Write database name here
-    private $dbname = "";
-
+    private $dbname = "remote_internship";
 
     // Private constructor → Singleton
     private function __construct()
     {
         try {
             $this->pdo = new PDO(
-                "mysql:host={$this->host};dbname={$this->dbname};charset=utf8",
+                "mysql:host={$this->host};dbname={$this->dbname};charset=utf8mb4",
                 $this->username,
                 $this->password
             );
