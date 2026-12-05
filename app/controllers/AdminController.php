@@ -72,10 +72,22 @@ class AdminController extends Controller
         exit;
     }
 
-    public function dashboard()
-    {
-        $this->view("admin/dashboard", []);
-    }
+ public function dashboard()
+{
+    $postModel = new Post();
+
+    $totalUsers = $this->userModel->getTotalUsers();
+    $totalCompanies = $this->userModel->getTotalCompanies();
+    $totalInternships = $postModel->getTotalInternships();
+    $pendingPosts = $postModel->getPendingPostsCount();
+
+    $this->view("admin/dashboard", [
+        'totalUsers' => $totalUsers,
+        'totalCompanies' => $totalCompanies,
+        'totalInternships' => $totalInternships,
+        'pendingPosts' => $pendingPosts
+    ]);
+}
 
 // ADD_USER
 public function add_user()

@@ -183,4 +183,27 @@ public function deletePostByCompany(int $id, int $companyId): bool
         ':id' => $postId
     ]);
 }
+/* COUNT APPROVED POSTS */
+public function getTotalInternships(): int
+{
+    $stmt = $this->db->prepare(
+        "SELECT COUNT(*) FROM posts WHERE status = :status"
+    );
+
+    $stmt->execute([':status' => 'approved']);
+
+    return (int) $stmt->fetchColumn();
+}
+
+/* COUNT PENDING POSTS */
+public function getPendingPostsCount(): int
+{
+    $stmt = $this->db->prepare(
+        "SELECT COUNT(*) FROM posts WHERE status = :status"
+    );
+
+    $stmt->execute([':status' => 'pending']);
+
+    return (int) $stmt->fetchColumn();
+}
 }

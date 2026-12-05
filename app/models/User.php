@@ -136,4 +136,22 @@ public function updatePassword(int $id, string $newPassword): bool
         ':id'       => $id,
     ]);
 }
+/* COUNT ALL USERS */
+public function getTotalUsers(): int
+{
+    $stmt = $this->db->query("SELECT COUNT(*) FROM users");
+    return (int) $stmt->fetchColumn();
+}
+
+/* COUNT ALL COMPANIES */
+public function getTotalCompanies(): int
+{
+    $stmt = $this->db->prepare(
+        "SELECT COUNT(*) FROM users WHERE role = :role"
+    );
+
+    $stmt->execute([':role' => 'company']);
+
+    return (int) $stmt->fetchColumn();
+}
 }
