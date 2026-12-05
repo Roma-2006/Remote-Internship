@@ -1,6 +1,6 @@
 <?php include __DIR__ . '/../layouts/header.php'; ?>
 
-<div class="max-w-md mx-auto bg-white border border-gray-200 rounded-2xl shadow-sm p-8">
+<div class="max-w-md mx-auto bg-white border border-gray-200 rounded-2xl shadow-sm p-8 mt-20">
     <h1 class="text-2xl font-bold mb-6">Login</h1>
 
     <?php if (!empty($error)): ?>

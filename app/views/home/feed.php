@@ -1,6 +1,5 @@
 <?php
-include __DIR__ . '/../layouts/header.php'; 
-
+include __DIR__ . '/../layouts/header.php';
 
 $loginUrl = BASE_URL . 'auth/login';
 $role = $_SESSION['role'] ?? ($_SESSION['user']['role'] ?? null);
@@ -37,11 +36,17 @@ $role = $_SESSION['role'] ?? ($_SESSION['user']['role'] ?? null);
 <!-- Cards -->
 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 <?php foreach ($posts as $post): ?>
-    <article class="flex flex-col bg-white border border-gray-200 shadow-sm rounded-xl">
+    <article id="post-<?= (int) $post['id'] ?>"
+             class="flex flex-col bg-white border border-gray-200 shadow-sm rounded-xl"
+             data-id="<?= (int) $post['id'] ?>"
+             data-title="<?= htmlspecialchars($post['title'], ENT_QUOTES) ?>"
+             data-gig="<?= htmlspecialchars($post['gig_type'], ENT_QUOTES) ?>"
+             data-budget="<?= htmlspecialchars((string) $post['budget'], ENT_QUOTES) ?>"
+             data-description="<?= htmlspecialchars($post['description'], ENT_QUOTES) ?>">
         <div class="p-4 flex flex-col grow">
 
             <!-- Company + date -->
-           <div class="flex justify-between text-sm text-gray-500">
+            <div class="flex justify-between text-sm text-gray-500">
                 <span><?= htmlspecialchars((string) ($post['company'] ?? '')) ?></span>
                 <time datetime="<?= htmlspecialchars((string) ($post['created_at'] ?? '')) ?>">
                     <?= htmlspecialchars((string) ($post['created_at'] ?? '')) ?>
@@ -49,23 +54,23 @@ $role = $_SESSION['role'] ?? ($_SESSION['user']['role'] ?? null);
             </div>
 
             <!-- Title -->
-            <h3 class="mt-2 font-semibold text-gray-900">
+            <h3 class="post-title mt-2 font-semibold text-gray-900">
                 <?= htmlspecialchars($post['title']) ?>
             </h3>
 
             <!-- Gig type + budget -->
             <div class="mt-2 flex items-center gap-2 text-sm">
-                <span class="px-2 py-0.5 rounded-full text-xs font-medium
+                <span class="post-gig px-2 py-0.5 rounded-full text-xs font-medium
                     <?= $post['gig_type'] === 'hourly' ? 'bg-amber-100 text-amber-800' : 'bg-green-100 text-green-800' ?>">
                     <?= $post['gig_type'] === 'hourly' ? 'Hourly' : 'Fixed' ?>
                 </span>
-                <span class="font-medium">
+                <span class="post-budget font-medium">
                     $<?= htmlspecialchars((string) $post['budget']) ?><?= $post['gig_type'] === 'hourly' ? '/hr' : '' ?>
                 </span>
             </div>
 
             <!-- Description -->
-            <p class="mt-2 text-gray-600 text-sm">
+            <p class="post-desc mt-2 text-gray-600 text-sm">
                 <?= htmlspecialchars(mb_strimwidth($post['description'], 0, 120, '...')) ?>
             </p>
 
@@ -73,8 +78,7 @@ $role = $_SESSION['role'] ?? ($_SESSION['user']['role'] ?? null);
                 <?= (int) ($post['proposals'] ?? 0) ?> proposals
             </p>
 
-         
-                       <!-- Actions -->
+            <!-- Actions -->
             <div class="mt-auto pt-4 flex gap-3">
 
                 <?php if ($role === 'candidate'):
@@ -98,22 +102,23 @@ $role = $_SESSION['role'] ?? ($_SESSION['user']['role'] ?? null);
                     </a>
 
                 <?php elseif ($role === 'admin'): ?>
-                    <a href="<?= BASE_URL ?>admin/edit_post/<?= (int) $post['id'] ?>"
-                       class="py-2 px-3 text-sm font-medium rounded-lg border border-gray-300 hover:bg-gray-100">
+                    <button type="button"
+                            class="admin-edit-btn py-2 px-3 text-sm font-medium rounded-lg border border-gray-300 hover:bg-gray-100">
                         Edit
-                    </a>
-                    <a href="<?= BASE_URL ?>admin/deletePost/<?= (int) $post['id'] ?>"
-                       onclick="return confirm('Delete this post?')"
-                       class="py-2 px-3 text-sm font-medium rounded-lg bg-red-600 text-white hover:bg-red-700">
+                    </button>
+                    <button type="button"
+                            class="admin-delete-btn py-2 px-3 text-sm font-medium rounded-lg bg-red-600 text-white hover:bg-red-700">
                         Delete
-                    </a>
+                    </button>
                 <?php endif; ?>
 
             </div>
         </div>
     </article>
 <?php endforeach; ?>
-<?php endif; ?>   
+</div>
+
+<?php endif; ?>
 
 <?php if ($role === 'candidate'): ?>
 <div id="apply-modal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
@@ -134,6 +139,38 @@ $role = $_SESSION['role'] ?? ($_SESSION['user']['role'] ?? null);
 
 <script>const APP_URL = "<?= rtrim(BASE_URL, '/') ?>/";</script>
 <script src="<?= rtrim(BASE_URL, '/') ?>/js/candidate.js"></script>
+<?php endif; ?>
+
+<?php if ($role === 'admin'): ?>
+<div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-lg p-6">
+        <h2 class="text-xl font-bold mb-4">Edit Post</h2>
+        <div id="admin-errors" class="hidden mb-3 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700"></div>
+
+        <form id="admin-form" class="space-y-4">
+            <input type="hidden" id="admin-id">
+            <input type="text" name="title" id="admin-title" required placeholder="Title"
+                   class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+            <div class="grid grid-cols-2 gap-3">
+                <select name="gig_type" id="admin-gig" class="px-3 py-2 border border-gray-300 rounded-lg">
+                    <option value="hourly">Hourly</option>
+                    <option value="fixed">Fixed</option>
+                </select>
+                <input type="number" name="budget" id="admin-budget" min="0" step="0.01" required
+                       class="px-3 py-2 border border-gray-300 rounded-lg">
+            </div>
+            <textarea name="description" id="admin-desc" rows="5" required
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg"></textarea>
+            <div class="flex justify-end gap-3">
+                <button type="button" id="admin-cancel" class="py-2 px-4 text-sm rounded-lg border border-gray-300 hover:bg-gray-100">Cancel</button>
+                <button type="submit" class="py-2 px-4 text-sm rounded-lg bg-blue-600 text-white hover:bg-blue-700">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>const APP_URL = "<?= rtrim(BASE_URL, '/') ?>/";</script>
+<script src="<?= rtrim(BASE_URL, '/') ?>/js/admin.js"></script>
 <?php endif; ?>
 
 <?php include __DIR__ . '/../layouts/footer.php'; ?>

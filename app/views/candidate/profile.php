@@ -48,11 +48,7 @@ $pic = !empty($user['profile_image']) ? $user['profile_image'] : 'uploads/img/de
     </form>
 </div>
 
-           
-
-        </div>
-
-        <div class="space-y-5">
+           <div class="space-y-5">
 
             <div>
                 <label class="block text-sm font-medium text-gray-600 mb-2">
@@ -95,6 +91,10 @@ $pic = !empty($user['profile_image']) ? $user['profile_image'] : 'uploads/img/de
             </div>
 
         </div>
+
+        </div>
+
+        
 
     </div>
 

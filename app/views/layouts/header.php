@@ -25,10 +25,10 @@ $linkClass = "text-sm text-gray-600 hover:text-blue-600 focus:outline-none focus
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <!-- <body class="bg-gray-50 text-gray-900" hx-boost="true"> -->
-<body class="bg-gray-50 text-gray-900"
-<header class="w-full py-3 bg-white border-b border-gray-200">
-  <nav class="max-w-7xl w-full mx-auto px-4 flex flex-wrap items-center justify-between">
+<body class="bg-gray-50 text-gray-900">
 
+<header class="sticky top-0 z-40 w-full py-3 bg-white/70 backdrop-blur-md border-b border-gray-200/60 shadow-sm">
+  <nav class="max-w-7xl w-full mx-auto px-4 flex flex-wrap items-center justify-between">
     <!-- Brand -->
     <a href="<?= BASE_URL ?>" class="text-xl font-semibold text-gray-900">WorkNest</a>
 

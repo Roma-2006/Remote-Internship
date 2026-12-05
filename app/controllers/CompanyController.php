@@ -4,7 +4,7 @@ require_once "../app/helpers/Auth.php";
 class CompanyController extends Controller
 {
     private Post $postModel;
-
+     private $db;
     public function __construct()
     {
         Auth::requireRole('company');

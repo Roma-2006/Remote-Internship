@@ -165,6 +165,22 @@ public function updatePostByCompany(int $id, int $companyId, array $data): bool
     ]);
     return $stmt->rowCount() > 0;
 }
+public function updatePostByAdmin(int $id, array $data): bool
+{
+    $stmt = $this->db->prepare(
+        "UPDATE posts
+         SET title = :title, gig_type = :gig_type,
+             budget = :budget, description = :description
+         WHERE id = :id"
+    );
+    return $stmt->execute([
+        ':title'       => $data['title'],
+        ':gig_type'    => $data['gig_type'],
+        ':budget'      => $data['budget'],
+        ':description' => $data['description'],
+        ':id'          => $id,
+    ]);
+}
 
 public function deletePostByCompany(int $id, int $companyId): bool
 {

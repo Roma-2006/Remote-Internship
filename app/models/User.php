@@ -154,4 +154,17 @@ public function getTotalCompanies(): int
 
     return (int) $stmt->fetchColumn();
 }
+public function emailExistsForOther(string $email, int $id): bool
+{
+    $stmt = $this->db->prepare("SELECT 1 FROM users WHERE email = :e AND id != :id LIMIT 1");
+    $stmt->execute([':e' => $email, ':id' => $id]);
+    return (bool) $stmt->fetchColumn();
+}
+
+public function usernameExistsForOther(string $username, int $id): bool
+{
+    $stmt = $this->db->prepare("SELECT 1 FROM users WHERE username = :u AND id != :id LIMIT 1");
+    $stmt->execute([':u' => $username, ':id' => $id]);
+    return (bool) $stmt->fetchColumn();
+}
 }
